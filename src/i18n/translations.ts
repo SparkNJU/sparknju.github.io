@@ -52,9 +52,9 @@ interface Translation {
 export const translations: Record<Locale, Translation> = {
   'zh-CN': {
     meta: {
-      title: 'Spark Zhang · Agent 系统与 AI 应用',
+      title: 'Spark Zhang · Agent Harness, Memory & Context',
       description:
-        'Spark Zhang（Yaoyu Zhang）的个人主页，关注 Agent Harness、Context Engineering 与 Memory Engineering，记录项目、研究和技术实践。',
+        'Spark Zhang（Yaoyu Zhang）的个人主页，关注 Agent Harness、Agentic Context Engineering 与 Agentic Memory，记录项目、研究和技术实践。',
     },
     ui: {
       skipToContent: '跳转到正文',
@@ -74,8 +74,8 @@ export const translations: Record<Locale, Translation> = {
     },
     home: {
       eyebrow: 'Spark Zhang · @SparkNJU',
-      headlinePrefix: 'Agent 系统与',
-      headlineAccent: 'AI 应用。',
+      headlinePrefix: 'Agent Harness,',
+      headlineAccent: 'Memory & Context.',
       intro:
         '我是 Spark，南京大学软件工程本科生，已推免至清华大学深圳国际研究生院电子信息专业，预计于 2027 年 9 月入学。目前在枢宇科技开发面向集成电路设计自动化的 Agent 系统 Orvix。',
       primaryAction: '访问我的 GitHub',
@@ -85,8 +85,8 @@ export const translations: Record<Locale, Translation> = {
       focusQuestion: 'Agent 如何可靠地完成长程任务？',
       focusPoints: [
         'Tool Selection · 选择并调用合适的工具',
-        'Context Engineering · 组织并管理任务上下文',
-        'Memory Engineering · 沉淀并复用跨任务经验',
+        'Context Adaptation · 让上下文随任务持续演化',
+        'Memory Evolution · 沉淀、链接并复用经验',
       ],
       workEyebrow: '精选工作与项目',
       workTitle: '构建实用的 Agent 系统。',
@@ -121,15 +121,15 @@ export const translations: Record<Locale, Translation> = {
       researchItems: [
         {
           title: 'Agent Harness',
-          description: '研究 Tool Calling、执行环境、任务编排与可靠性，支撑真实工程任务。',
+          description: '研究 Tool Calling、执行环境与任务编排，为 Long-Horizon Agents 提供可靠运行基础。',
         },
         {
-          title: 'Context Engineering',
-          description: '研究上下文的选择、组织与压缩，让 Agent 在长程任务中持续获得有效信息。',
+          title: 'Agentic Context Engineering',
+          description: '研究 Context Adaptation、动态组织与增量更新，让上下文能够随任务持续演化。',
         },
         {
-          title: 'Memory Engineering',
-          description: '研究经验的沉淀、检索与复用，让 Agent 能够跨任务学习和调用知识。',
+          title: 'Agentic Memory',
+          description: '研究记忆的动态组织、链接与演化，让 Agent 能跨任务积累并复用经验。',
         },
       ],
       aboutEyebrow: '关于我',
@@ -142,9 +142,9 @@ export const translations: Record<Locale, Translation> = {
   },
   en: {
     meta: {
-      title: 'Spark Zhang · Agent Systems & AI Applications',
+      title: 'Spark Zhang · Agent Harness, Memory & Context',
       description:
-        'The personal site of Yaoyu Zhang (Spark), a software engineering student working on agent harnesses, domain-specific agents, and agent memory.',
+        'The personal site of Yaoyu Zhang (Spark), focused on agent harnesses, agentic context engineering, and agentic memory.',
     },
     ui: {
       skipToContent: 'Skip to content',
@@ -164,8 +164,8 @@ export const translations: Record<Locale, Translation> = {
     },
     home: {
       eyebrow: 'Yaoyu Zhang · @SparkNJU',
-      headlinePrefix: 'Agent systems &',
-      headlineAccent: 'AI applications.',
+      headlinePrefix: 'Agent Harness,',
+      headlineAccent: 'Memory & Context.',
       intro:
         'I’m Spark, a Software Engineering undergraduate at Nanjing University and an incoming master’s student at Tsinghua University SIGS. At Orvix, I develop AI agents for IC design automation.',
       primaryAction: 'Explore my GitHub',
@@ -174,9 +174,9 @@ export const translations: Record<Locale, Translation> = {
       focusEyebrow: 'Current question',
       focusQuestion: 'How can agents work reliably over long tasks?',
       focusPoints: [
-        'Select and use the right tools',
-        'Manage context as work evolves',
-        'Reuse experience across tasks',
+        'Tool Selection · Select and use the right tools',
+        'Context Adaptation · Evolve context as work progresses',
+        'Memory Evolution · Accumulate and reuse experience',
       ],
       workEyebrow: 'Selected work',
       workTitle: 'Building practical agent systems.',
@@ -211,17 +211,18 @@ export const translations: Record<Locale, Translation> = {
       researchTitle: 'From capable models to dependable collaborators.',
       researchItems: [
         {
-          title: 'Agent harnesses',
-          description: 'Tool execution, context management, and reliable long-running workflows.',
-        },
-        {
-          title: 'Domain-specific agents',
+          title: 'Agent Harness',
           description:
-            'Agent systems that bring specialized tools and knowledge into real engineering work.',
+            'Tool calling, execution environments, and orchestration for reliable long-horizon agents.',
         },
         {
-          title: 'Agent memory',
-          description: 'Ways for agents to retain and reuse what they learn across tasks.',
+          title: 'Agentic Context Engineering',
+          description:
+            'Context adaptation, structured updates, and evolving contexts for long-horizon tasks.',
+        },
+        {
+          title: 'Agentic Memory',
+          description: 'Dynamic organization, linking, and evolution of memories across tasks.',
         },
       ],
       aboutEyebrow: 'About me',
