@@ -24,13 +24,18 @@ assert.match(chinese, /<link rel="canonical" href="https:\/\/sparknju\.github\.i
 assert.match(chinese, /class="language-switch" href="\/en\/" hreflang="en"/);
 assert.match(chinese, /href="\/#selected-work">精选工作</);
 assert.doesNotMatch(chinese, /How can agents work reliably/);
+assert.match(chinese, /南京大学 → 清华大学 · 预计 2027 年入学/);
+assert.doesNotMatch(chinese, /NJU →|清华 SIGS|Tsinghua SIGS/);
+for (const term of ['Agent Harness', 'Domain-Specific Agents', 'Agent Memory', 'Skills', 'Terminal UI']) {
+  assert.ok(chinese.includes(term), `Chinese homepage should retain technical term: ${term}`);
+}
 
 assert.match(english, /<html lang="en">/);
 assert.match(english, /<title>Spark Zhang · Agent Systems &amp; AI Applications<\/title>/);
 assert.match(english, /<link rel="canonical" href="https:\/\/sparknju\.github\.io\/en\/">/);
 assert.match(english, /class="language-switch" href="\/" hreflang="zh-CN"/);
 assert.match(english, /href="\/en\/#selected-work">Selected work</);
-assert.doesNotMatch(english, /智能体如何在长程任务中可靠工作/);
+assert.doesNotMatch(english, /在长程任务中，智能体如何选择工具/);
 
 for (const page of [chinese, english]) {
   assert.match(page, /hreflang="zh-CN" href="https:\/\/sparknju\.github\.io\/"/);

@@ -54,7 +54,7 @@ export const translations: Record<Locale, Translation> = {
     meta: {
       title: 'Spark Zhang · 智能体系统与 AI 应用',
       description:
-        'Spark Zhang（Yaoyu Zhang）的个人主页，关注 Agent Harness、垂类智能体与智能体记忆，记录项目、研究和技术实践。',
+        'Spark Zhang（Yaoyu Zhang）的个人主页，关注 Agent Harness、垂类智能体（Domain-Specific Agents）与智能体记忆（Agent Memory），记录项目、研究和技术实践。',
     },
     ui: {
       skipToContent: '跳转到正文',
@@ -77,12 +77,12 @@ export const translations: Record<Locale, Translation> = {
       headlinePrefix: '智能体系统与',
       headlineAccent: 'AI 应用。',
       intro:
-        '我是 Spark，南京大学软件工程本科生，已推免至清华大学深圳国际研究生院。目前在枢宇科技开发面向集成电路设计自动化的智能体系统 Orvix。',
+        '我是 Spark，南京大学软件工程本科生，已推免至清华大学深圳国际研究生院电子信息专业，预计于 2027 年 9 月入学。目前在枢宇科技开发面向集成电路设计自动化的智能体系统 Orvix。',
       primaryAction: '访问我的 GitHub',
       secondaryAction: '查看精选工作',
-      note: 'NJU → 清华 SIGS · 预计 2027 年入学',
+      note: '南京大学 → 清华大学 · 预计 2027 年入学',
       focusEyebrow: '当前关注的问题',
-      focusQuestion: '智能体如何在长程任务中可靠工作？',
+      focusQuestion: '在长程任务中，智能体如何选择工具、管理上下文，并在后续任务中复用经验？',
       focusPoints: ['选择并调用合适的工具', '在工作推进中管理上下文', '跨任务保留并复用经验'],
       workEyebrow: '精选工作与项目',
       workTitle: '构建实用的智能体系统。',
@@ -90,25 +90,25 @@ export const translations: Record<Locale, Translation> = {
       projects: [
         {
           title: 'Orvix',
-          label: '未开源项目 · 智能体系统',
+          label: '未开源项目 · Agent 系统',
           description:
-            '面向集成电路设计自动化的多智能体系统，支持通过命令行、Web 和 IDE 调用设计工具并扩展工作流。',
-          technologies: ['多智能体', 'IC 设计自动化'],
+            'Orvix 是面向集成电路设计自动化的多智能体系统。用户可以通过命令行、Web 和 IDE 调用设计工具，并通过插件和 Skills 扩展工作流。',
+          technologies: ['Multi-Agent', 'IC 设计自动化'],
         },
         {
           title: 'SparkCode',
           label: '开源项目 · TypeScript / Node.js',
           description:
-            '不依赖 Agent 框架、从零实现的编程智能体，具备工具执行、上下文压缩、会话持久化和终端交互界面。',
-          technologies: ['Agent Harness', '终端交互'],
+            '一个不依赖 Agent 框架、从零实现的编程智能体，具备工具执行、上下文压缩、会话持久化和终端交互界面。',
+          technologies: ['Agent Harness', 'Terminal UI'],
           href: 'https://github.com/SparkNJU/SparkCode',
         },
         {
           title: 'Web-AIEDA',
           label: '科研项目 · Java / TypeScript / Vue',
           description:
-            'AI 辅助电子设计自动化平台，结合全栈工程、模块化智能体工作流与流式交互。',
-          technologies: ['全栈工程', '流式交互'],
+            '在清华大学科研实习期间开发的 AI 电子设计自动化平台，结合全栈工程、模块化 Agent 工作流与流式交互。',
+          technologies: ['Full Stack', 'Streaming Interactions'],
           href: 'https://github.com/SparkNJU/Web-AIEDA',
         },
       ],
@@ -117,22 +117,22 @@ export const translations: Record<Locale, Translation> = {
       researchItems: [
         {
           title: 'Agent Harness',
-          description: '研究工具执行、上下文管理，以及可靠的长程任务工作流。',
+          description: '研究工具选择与执行、上下文管理，以及可靠的长程任务工作流。',
         },
         {
-          title: '垂类智能体',
-          description: '让专业工具与领域知识进入真实工程流程，解决具体问题。',
+          title: 'Domain-Specific Agents',
+          description: '让专业工具与领域知识进入真实工程流程，构建面向具体领域的智能体。',
         },
         {
-          title: '智能体记忆',
+          title: 'Agent Memory',
           description: '探索智能体如何保留经验，并在后续任务中复用所学。',
         },
       ],
       aboutEyebrow: '关于我',
       aboutTitle: '以研究的心态做工程。',
       aboutParagraphs: [
-        '我欢迎科研、开源与技术合作。近期工作涵盖智能体算法、全栈开发、自动化评估与开发者体验。',
-        '在南京大学，我以软件工程专业推免排名第一（1/226）的成绩推免至清华大学深圳国际研究生院，预计于 2027 年 9 月开始电子信息硕士阶段的学习。',
+        '我欢迎科研、开源与技术合作。近期工作涵盖 Agent 算法、前后端开发、自动化评估与开发者体验。',
+        '在南京大学，我的软件工程专业推免排名为第一（1/226）；已推免至清华大学深圳国际研究生院电子信息专业，预计于 2027 年 9 月入学。',
       ],
     },
   },
