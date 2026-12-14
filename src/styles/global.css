@@ -298,7 +298,25 @@ html[lang='zh-CN'] h3 {
 }
 
 .focus-card h2 {
+  max-width: 24ch;
+  margin-bottom: 0;
   font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+html[lang='zh-CN'] .focus-card h2 {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+html[lang='zh-CN'] .focus-card .eyebrow {
+  letter-spacing: 0.08em;
 }
 
 .focus-card ul {

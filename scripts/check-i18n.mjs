@@ -19,14 +19,22 @@ assert.equal(localizePath('/en/blog/', 'zh-CN'), '/blog/');
 assert.equal(localizePath('/en/blog/post/', 'en'), '/en/blog/post/');
 
 assert.match(chinese, /<html lang="zh-CN">/);
-assert.match(chinese, /<title>Spark Zhang · 智能体系统与 AI 应用<\/title>/);
+assert.match(chinese, /<title>Spark Zhang · Agent 系统与 AI 应用<\/title>/);
 assert.match(chinese, /<link rel="canonical" href="https:\/\/sparknju\.github\.io\/">/);
 assert.match(chinese, /class="language-switch" href="\/en\/" hreflang="en"/);
 assert.match(chinese, /href="\/#selected-work">精选工作</);
-assert.doesNotMatch(chinese, /How can agents work reliably/);
+assert.match(chinese, /Agent 如何可靠地完成长程任务？/);
+assert.doesNotMatch(chinese, /How can agents work reliably|在长程任务中，智能体如何选择工具/);
 assert.match(chinese, /南京大学 → 清华大学 · 预计 2027 年入学/);
 assert.doesNotMatch(chinese, /NJU →|清华 SIGS|Tsinghua SIGS/);
-for (const term of ['Agent Harness', 'Domain-Specific Agents', 'Agent Memory', 'Skills', 'Terminal UI']) {
+for (const term of [
+  'Agent Harness',
+  'Tool Selection',
+  'Context Engineering',
+  'Memory Engineering',
+  'Skills',
+  'Terminal UI',
+]) {
   assert.ok(chinese.includes(term), `Chinese homepage should retain technical term: ${term}`);
 }
 

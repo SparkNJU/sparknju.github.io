@@ -52,9 +52,9 @@ interface Translation {
 export const translations: Record<Locale, Translation> = {
   'zh-CN': {
     meta: {
-      title: 'Spark Zhang · 智能体系统与 AI 应用',
+      title: 'Spark Zhang · Agent 系统与 AI 应用',
       description:
-        'Spark Zhang（Yaoyu Zhang）的个人主页，关注 Agent Harness、垂类智能体（Domain-Specific Agents）与智能体记忆（Agent Memory），记录项目、研究和技术实践。',
+        'Spark Zhang（Yaoyu Zhang）的个人主页，关注 Agent Harness、Context Engineering 与 Memory Engineering，记录项目、研究和技术实践。',
     },
     ui: {
       skipToContent: '跳转到正文',
@@ -74,19 +74,23 @@ export const translations: Record<Locale, Translation> = {
     },
     home: {
       eyebrow: 'Spark Zhang · @SparkNJU',
-      headlinePrefix: '智能体系统与',
+      headlinePrefix: 'Agent 系统与',
       headlineAccent: 'AI 应用。',
       intro:
-        '我是 Spark，南京大学软件工程本科生，已推免至清华大学深圳国际研究生院电子信息专业，预计于 2027 年 9 月入学。目前在枢宇科技开发面向集成电路设计自动化的智能体系统 Orvix。',
+        '我是 Spark，南京大学软件工程本科生，已推免至清华大学深圳国际研究生院电子信息专业，预计于 2027 年 9 月入学。目前在枢宇科技开发面向集成电路设计自动化的 Agent 系统 Orvix。',
       primaryAction: '访问我的 GitHub',
       secondaryAction: '查看精选工作',
       note: '南京大学 → 清华大学 · 预计 2027 年入学',
       focusEyebrow: '当前关注的问题',
-      focusQuestion: '在长程任务中，智能体如何选择工具、管理上下文，并在后续任务中复用经验？',
-      focusPoints: ['选择并调用合适的工具', '在工作推进中管理上下文', '跨任务保留并复用经验'],
+      focusQuestion: 'Agent 如何可靠地完成长程任务？',
+      focusPoints: [
+        'Tool Selection · 选择并调用合适的工具',
+        'Context Engineering · 组织并管理任务上下文',
+        'Memory Engineering · 沉淀并复用跨任务经验',
+      ],
       workEyebrow: '精选工作与项目',
-      workTitle: '构建实用的智能体系统。',
-      workDescription: '覆盖智能体基础设施、开发者工具与 AI 辅助工程的项目实践。',
+      workTitle: '构建实用的 Agent 系统。',
+      workDescription: '覆盖 Agent 基础设施、开发者工具与 AI 辅助工程的项目实践。',
       projects: [
         {
           title: 'Orvix',
@@ -113,19 +117,19 @@ export const translations: Record<Locale, Translation> = {
         },
       ],
       researchEyebrow: '研究兴趣',
-      researchTitle: '从模型能力，到可靠的智能体协作。',
+      researchTitle: '从模型能力，到可靠的 Agent 协作。',
       researchItems: [
         {
           title: 'Agent Harness',
-          description: '研究工具选择与执行、上下文管理，以及可靠的长程任务工作流。',
+          description: '研究 Tool Calling、执行环境、任务编排与可靠性，支撑真实工程任务。',
         },
         {
-          title: 'Domain-Specific Agents',
-          description: '让专业工具与领域知识进入真实工程流程，构建面向具体领域的智能体。',
+          title: 'Context Engineering',
+          description: '研究上下文的选择、组织与压缩，让 Agent 在长程任务中持续获得有效信息。',
         },
         {
-          title: 'Agent Memory',
-          description: '探索智能体如何保留经验，并在后续任务中复用所学。',
+          title: 'Memory Engineering',
+          description: '研究经验的沉淀、检索与复用，让 Agent 能够跨任务学习和调用知识。',
         },
       ],
       aboutEyebrow: '关于我',
