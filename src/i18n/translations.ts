@@ -84,9 +84,9 @@ export const translations: Record<Locale, Translation> = {
       focusEyebrow: '当前关注的问题',
       focusQuestion: 'Agent 如何可靠地完成长程任务？',
       focusPoints: [
-        'Tool Selection · 选择并调用合适的工具',
-        'Context Adaptation · 让上下文随任务持续演化',
-        'Memory Evolution · 沉淀、链接并复用经验',
+        'Harness · 编排 Tool Calling、Plugins 与 Skills',
+        'Memory · 蒸馏、组织并复用跨会话经验',
+        'Context · 压缩、重建并持续优化长程上下文',
       ],
       workEyebrow: '精选工作与项目',
       workTitle: '构建实用的 Agent 系统。',
@@ -120,16 +120,16 @@ export const translations: Record<Locale, Translation> = {
       researchTitle: '从模型能力，到可靠的 Agent 协作。',
       researchItems: [
         {
-          title: 'Agent Harness',
-          description: '研究 Tool Calling、执行环境与任务编排，为 Long-Horizon Agents 提供可靠运行基础。',
+          title: 'Harness',
+          description: '研究 Tool Calling、执行环境、Plugins 与 Skills，以及长程任务的可靠工作流。',
         },
         {
-          title: 'Agentic Context Engineering',
-          description: '研究 Context Adaptation、动态组织与增量更新，让上下文能够随任务持续演化。',
+          title: 'Memory',
+          description: '研究 Agentic Memory、增量蒸馏与记忆演化，让跨会话经验可组织、可复用。',
         },
         {
-          title: 'Agentic Memory',
-          description: '研究记忆的动态组织、链接与演化，让 Agent 能跨任务积累并复用经验。',
+          title: 'Context',
+          description: '研究 Agentic Context Engineering、适应性压缩与增量更新，让上下文随任务持续演化。',
         },
       ],
       aboutEyebrow: '关于我',
@@ -174,9 +174,9 @@ export const translations: Record<Locale, Translation> = {
       focusEyebrow: 'Current question',
       focusQuestion: 'How can agents work reliably over long tasks?',
       focusPoints: [
-        'Tool Selection · Select and use the right tools',
-        'Context Adaptation · Evolve context as work progresses',
-        'Memory Evolution · Accumulate and reuse experience',
+        'Harness · Orchestrate tools, plugins, and skills',
+        'Memory · Distill, organize, and reuse experience',
+        'Context · Compress, rebuild, and adapt long-running context',
       ],
       workEyebrow: 'Selected work',
       workTitle: 'Building practical agent systems.',
@@ -211,18 +211,19 @@ export const translations: Record<Locale, Translation> = {
       researchTitle: 'From capable models to dependable collaborators.',
       researchItems: [
         {
-          title: 'Agent Harness',
+          title: 'Harness',
           description:
-            'Tool calling, execution environments, and orchestration for reliable long-horizon agents.',
+            'Tool calling, execution environments, plugins, and skills for reliable long-horizon workflows.',
         },
         {
-          title: 'Agentic Context Engineering',
+          title: 'Memory',
           description:
-            'Context adaptation, structured updates, and evolving contexts for long-horizon tasks.',
+            'Agentic Memory, incremental distillation, and memory evolution for reusable cross-session experience.',
         },
         {
-          title: 'Agentic Memory',
-          description: 'Dynamic organization, linking, and evolution of memories across tasks.',
+          title: 'Context',
+          description:
+            'Agentic Context Engineering, adaptive compression, and incremental updates for evolving contexts.',
         },
       ],
       aboutEyebrow: 'About me',

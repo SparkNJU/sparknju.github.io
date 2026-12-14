@@ -32,9 +32,7 @@ for (const term of [
   'Agent Harness',
   'Agentic Context Engineering',
   'Agentic Memory',
-  'Tool Selection',
-  'Context Adaptation',
-  'Memory Evolution',
+  'Tool Calling',
   'Skills',
   'Terminal UI',
 ]) {
@@ -56,6 +54,16 @@ for (const page of [chinese, english]) {
   assert.match(page, /hreflang="zh-CN" href="https:\/\/sparknju\.github\.io\/"/);
   assert.match(page, /hreflang="en" href="https:\/\/sparknju\.github\.io\/en\/"/);
   assert.match(page, /hreflang="x-default" href="https:\/\/sparknju\.github\.io\/"/);
+  assert.match(page, /<h3>Harness<\/h3>/);
+  assert.match(page, /<h3>Memory<\/h3>/);
+  assert.match(page, /<h3>Context<\/h3>/);
+
+  const harnessFocus = page.indexOf('Harness ·');
+  const memoryFocus = page.indexOf('Memory ·');
+  const contextFocus = page.indexOf('Context ·');
+  assert.ok(harnessFocus >= 0, 'Harness focus point should exist');
+  assert.ok(memoryFocus > harnessFocus, 'Memory should follow Harness');
+  assert.ok(contextFocus > memoryFocus, 'Context should follow Memory');
 }
 
 console.log('Internationalized routes, language switches, and SEO links are valid.');
