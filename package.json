@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "check:all": "npm run check && npm run build"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:all": "npm run check && npm run build && npm run check:i18n"
   },
   "dependencies": {
     "astro": "^7.5.1"

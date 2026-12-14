@@ -1,46 +1,90 @@
 ---
 import '../styles/global.css';
 import { site } from '../site.config';
+import {
+  alternateLocale,
+  defaultLocale,
+  homeAnchor,
+  homePath,
+  locales,
+  localizePath,
+  type Locale,
+} from '../i18n/config';
+import { translations } from '../i18n/translations';
 
 interface Props {
+  lang?: Locale;
   title?: string;
   description?: string;
 }
 
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : site.title;
+const { lang = defaultLocale, title, description } = Astro.props;
+const copy = translations[lang];
+const pageTitle = title ? `${title} · ${site.name}` : copy.meta.title;
+const pageDescription = description ?? copy.meta.description;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const otherLocale = alternateLocale(lang);
+const languageSwitchUrl = localizePath(Astro.url.pathname, otherLocale);
+const languageUrls = Object.fromEntries(
+  locales.map((locale) => [locale, new URL(localizePath(Astro.url.pathname, locale), Astro.site)]),
+) as Record<Locale, URL>;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f4edfa" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'zh-CN' ? 'zh_CN' : 'en_US'} />
+    <meta
+      property="og:locale:alternate"
+      content={otherLocale === 'zh-CN' ? 'zh_CN' : 'en_US'}
+    />
     <link rel="canonical" href={canonicalUrl} />
+    {
+      locales.map((locale) => (
+        <link rel="alternate" hreflang={locale} href={languageUrls[locale]} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={languageUrls[defaultLocale]} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{copy.ui.skipToContent}</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label="Spark Zhang, home">
+        <a class="brand" href={homePath(lang)} aria-label={copy.ui.homeAriaLabel}>
           <span class="brand-mark" aria-hidden="true">✦</span>
           <span>{site.name}</span>
         </a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          {site.navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-          <a href={site.author.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label={copy.ui.primaryNavigation}>
+            {
+              copy.ui.navigation.map((item) => (
+                <a href={homeAnchor(lang, item.section)}>{item.label}</a>
+              ))
+            }
+            <a href={site.author.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+          <a
+            class="language-switch"
+            href={languageSwitchUrl}
+            hreflang={otherLocale}
+            lang={otherLocale}
+            aria-label={copy.ui.languageSwitchAria}
+          >
+            {copy.ui.languageSwitchLabel}
+          </a>
+        </div>
       </div>
     </header>
 
@@ -51,7 +95,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>© {new Date().getFullYear()} {site.author.name}</p>
-        <p>Built with <a href="https://astro.build">Astro</a> and curiosity.</p>
+        <p>
+          {copy.ui.footerBeforeAstro}<a href="https://astro.build">Astro</a>{copy.ui.footerAfterAstro}
+        </p>
       </div>
     </footer>
   </body>

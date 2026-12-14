@@ -1,0 +1,97 @@
+---
+import type { Locale } from '../i18n/config';
+import { translations } from '../i18n/translations';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = translations[lang].home;
+const ui = translations[lang].ui;
+---
+
+<BaseLayout lang={lang}>
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1>{copy.headlinePrefix}<br /><span>{copy.headlineAccent}</span></h1>
+      <p class="hero-intro">{copy.intro}</p>
+      <div class="actions">
+        <a class="button button-primary" href="https://github.com/SparkNJU">{copy.primaryAction}</a>
+        <a class="button button-secondary" href="#selected-work">{copy.secondaryAction}</a>
+      </div>
+      <p class="hero-note">{copy.note}</p>
+    </div>
+
+    <aside class="focus-card" aria-label={ui.focusAriaLabel}>
+      <span class="focus-spark" aria-hidden="true">✦</span>
+      <p class="eyebrow">{copy.focusEyebrow}</p>
+      <h2>{copy.focusQuestion}</h2>
+      <ul>
+        {copy.focusPoints.map((point) => <li>{point}</li>)}
+      </ul>
+    </aside>
+  </section>
+
+  <section class="section container" id="selected-work">
+    <div class="section-heading">
+      <p class="eyebrow">{copy.workEyebrow}</p>
+      <h2>{copy.workTitle}</h2>
+      <p>{copy.workDescription}</p>
+    </div>
+    <div class="card-grid">
+      {
+        copy.projects.map((project) => (
+          <article class="project-card">
+            <p class="card-label">{project.label}</p>
+            <h3>
+              {project.href ? (
+                <a href={project.href} target="_blank" rel="noopener noreferrer">
+                  {project.title}<span class="external-mark" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                project.title
+              )}
+            </h3>
+            <p>{project.description}</p>
+            <ul class="tag-list" aria-label={`${project.title} · ${ui.technologyAriaLabel}`}>
+              {project.technologies.map((technology) => <li>{technology}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section research-section" id="research">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">{copy.researchEyebrow}</p>
+        <h2>{copy.researchTitle}</h2>
+      </div>
+      <div class="research-grid">
+        {
+          copy.researchItems.map((item, index) => (
+            <article class="research-item">
+              <span class="item-number">0{index + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section container about-section" id="about">
+    <div>
+      <p class="eyebrow">{copy.aboutEyebrow}</p>
+      <h2>{copy.aboutTitle}</h2>
+    </div>
+    <div class="about-copy">
+      {copy.aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+</BaseLayout>

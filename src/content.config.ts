@@ -10,7 +10,7 @@ const blog = defineCollection({
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
-    lang: z.enum(['en', 'zh-CN']).default('en'),
+    lang: z.enum(['en', 'zh-CN']).default('zh-CN'),
     draft: z.boolean().default(false),
   }),
 });
@@ -22,6 +22,7 @@ const projects = defineCollection({
     description: z.string(),
     publishedAt: z.coerce.date(),
     technologies: z.array(z.string()).default([]),
+    lang: z.enum(['en', 'zh-CN']).default('zh-CN'),
     repositoryUrl: z.url().optional(),
     demoUrl: z.url().optional(),
     featured: z.boolean().default(false),
