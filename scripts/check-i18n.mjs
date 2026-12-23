@@ -24,6 +24,7 @@ assert.match(chinese, /Agent Harness,<br><span>Memory &amp; Context\.<\/span>/);
 assert.match(chinese, /<link rel="canonical" href="https:\/\/sparknju\.github\.io\/">/);
 assert.match(chinese, /class="language-switch" href="\/en\/" hreflang="en"/);
 assert.match(chinese, /href="\/#selected-work">精选工作</);
+assert.match(chinese, /href="\/yuedu\/">粤读</);
 assert.match(chinese, /Agent 如何可靠地完成长程任务？/);
 assert.doesNotMatch(chinese, /How can agents work reliably|在长程任务中，智能体如何选择工具/);
 assert.match(chinese, /南京大学 → 清华大学 · 预计 2027 年入学/);
@@ -45,6 +46,7 @@ assert.match(english, /Agent Harness,<br><span>Memory &amp; Context\.<\/span>/);
 assert.match(english, /<link rel="canonical" href="https:\/\/sparknju\.github\.io\/en\/">/);
 assert.match(english, /class="language-switch" href="\/" hreflang="zh-CN"/);
 assert.match(english, /href="\/en\/#selected-work">Selected work</);
+assert.match(english, /href="\/yuedu\/">Yuedu \(粤读\)</);
 assert.doesNotMatch(english, /在长程任务中，智能体如何选择工具/);
 for (const term of ['Agentic Context Engineering', 'Agentic Memory']) {
   assert.ok(english.includes(term), `English homepage should retain technical term: ${term}`);
@@ -65,5 +67,11 @@ for (const page of [chinese, english]) {
   assert.ok(memoryFocus > harnessFocus, 'Memory should follow Harness');
   assert.ok(contextFocus > memoryFocus, 'Context should follow Memory');
 }
+
+for (const page of [chinese, english]) {
+  assert.match(page, /href="\/yuedu\/"/);
+}
+const yuedu = readPage('yuedu/index.html');
+assert.match(yuedu, /<title>粤读 · 跟粤语主播学标准广东话<\/title>/);
 
 console.log('Internationalized routes, language switches, and SEO links are valid.');

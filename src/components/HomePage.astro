@@ -48,8 +48,15 @@ const ui = translations[lang].ui;
             <p class="card-label">{project.label}</p>
             <h3>
               {project.href ? (
-                <a href={project.href} target="_blank" rel="noopener noreferrer">
-                  {project.title}<span class="external-mark" aria-hidden="true">↗</span>
+                <a
+                  href={project.href}
+                  target={project.href.startsWith('http') ? '_blank' : undefined}
+                  rel={project.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {project.title}
+                  {project.href.startsWith('http') && (
+                    <span class="external-mark" aria-hidden="true">↗</span>
+                  )}
                 </a>
               ) : (
                 project.title

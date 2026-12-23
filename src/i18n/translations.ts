@@ -93,6 +93,14 @@ export const translations: Record<Locale, Translation> = {
       workDescription: '覆盖 Agent 基础设施、开发者工具与 AI 辅助工程的项目实践。',
       projects: [
         {
+          title: '粤读',
+          label: '在线项目 · 粤语学习',
+          description:
+            '一个单页粤语学习网站，包含课程、发音与声调训练、粤拼查词和互动练习，配套音频与离线查译，学习记录保存在本地浏览器。',
+          technologies: ['Cantonese', 'Interactive Learning'],
+          href: '/yuedu/',
+        },
+        {
           title: 'Orvix',
           label: '未开源项目 · Agent 系统',
           description:
@@ -183,6 +191,14 @@ export const translations: Record<Locale, Translation> = {
       workDescription:
         'Projects across agent infrastructure, developer tools, and AI-assisted engineering.',
       projects: [
+        {
+          title: 'Yuedu (粤读)',
+          label: 'Live project · Cantonese learning',
+          description:
+            'A single-page Cantonese learning site with lessons, pronunciation and tone drills, Jyutping lookup, and interactive exercises, backed by bundled audio and offline lookup. Progress is saved in the browser.',
+          technologies: ['Cantonese', 'Interactive learning'],
+          href: '/yuedu/',
+        },
         {
           title: 'Orvix',
           label: 'Private project · Agent systems',

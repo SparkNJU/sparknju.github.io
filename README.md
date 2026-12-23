@@ -6,6 +6,8 @@ Spark Zhang’s personal site for selected projects, research interests, technic
 
 Live site: **[sparknju.github.io](https://sparknju.github.io)** (简体中文) · **[English](https://sparknju.github.io/en/)**
 
+Interactive demo: **[粤读 · 跟粤语主播学标准广东话](https://sparknju.github.io/yuedu/)** — a self-contained Cantonese learning site served from `public/yuedu/index.html`.
+
 ## Tech stack
 
 - [Astro 7](https://astro.build) with fully static output
